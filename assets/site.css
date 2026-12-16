@@ -1,0 +1,206 @@
+/* Apologetica Creativa */
+
+:root{
+  --crema:#FBF7F0;
+  --papel:#FFFFFF;
+  --tinta:#211C19;
+  --texto:#574D45;
+  --tenue:#8A7E73;
+  --rojo:#8C2F2B;
+  --rojo-hondo:#6E211E;
+  --oro:#B08D57;
+  --linea:#E6DED1;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  --sans:'Avenir Next','Helvetica Neue',Arial,sans-serif;
+  --ancho:1080px;
+  --r:4px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--crema);
+  color:var(--texto);
+  font:400 17px/1.65 var(--sans);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:var(--rojo);text-decoration:none}
+a:hover{color:var(--rojo-hondo)}
+h1,h2,h3{font-family:var(--serif);color:var(--tinta);font-weight:400;letter-spacing:-.01em;margin:0}
+
+/* ---------- cabeza ---------- */
+.cabeza{
+  padding:34px 24px 22px;
+  text-align:center;
+  border-bottom:1px solid var(--linea);
+}
+.marca{display:inline-block}
+.marca img{width:260px;height:auto;margin:0 auto}
+.menu{
+  margin-top:20px;
+  display:flex;justify-content:center;flex-wrap:wrap;gap:8px 30px;
+  font:500 13px/1 var(--sans);
+  letter-spacing:.13em;text-transform:uppercase;
+}
+.menu a{color:var(--tenue);padding:16px 2px;display:inline-block}
+.menu a:hover{color:var(--rojo)}
+
+/* ---------- portada ---------- */
+.portada{
+  max-width:720px;margin:0 auto;padding:68px 24px 10px;text-align:center;
+}
+.rotulo{
+  margin:0 0 18px;font:500 12px/1 var(--sans);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--oro);
+}
+.portada h1{font-size:clamp(32px,5.4vw,50px);line-height:1.12}
+.portada .entrada{margin:22px auto 0;max-width:600px;font-size:18px}
+
+/* ---------- rejilla de kits ---------- */
+.rejilla{
+  max-width:var(--ancho);margin:0 auto;padding:54px 24px 10px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:34px 28px;
+}
+.carta{
+  display:block;color:inherit;background:var(--papel);
+  border:1px solid var(--linea);border-radius:var(--r);overflow:hidden;
+  transition:box-shadow .18s ease, transform .18s ease;
+}
+.carta:hover{box-shadow:0 10px 26px rgba(33,28,25,.10);transform:translateY(-2px);color:inherit}
+.carta figure{margin:0;background:#efe8dd;position:relative}
+.carta figure .aviso{position:absolute;left:12px;top:12px;margin:0}
+.carta figure img{width:100%;height:230px;object-fit:cover}
+.carta-texto{padding:22px 22px 24px;display:flex;flex-direction:column}
+.carta-texto p:not(.desde){flex:1}
+.carta-texto h2{font-size:22px;line-height:1.22;margin-bottom:9px}
+.carta-texto p{margin:0;font-size:16px;line-height:1.55;color:var(--texto)}
+.carta-texto .desde{
+  margin-top:16px;flex:none;
+  font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--rojo);
+}
+.aviso{
+  display:inline-block;margin:0 0 10px;padding:5px 11px;
+  background:var(--oro);color:#fff;border-radius:2px;
+  font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+}
+.en-camino figure img{opacity:.82}
+
+/* ---------- pasos ---------- */
+.pasos{max-width:760px;margin:0 auto;padding:78px 24px 20px}
+.pasos h2{font-size:30px;margin-bottom:26px;text-align:center}
+.pasos ol{margin:0;padding-left:24px}
+.pasos li{margin-bottom:16px;padding-left:6px}
+.pasos strong{color:var(--tinta);font-weight:600}
+.nota{margin-top:26px;font-size:15px;color:var(--tenue)}
+
+/* ---------- pagina de un kit ---------- */
+.kit{max-width:var(--ancho);margin:0 auto;padding:54px 24px 0}
+.kit-entrada{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.kit-foto{margin:0;border-radius:var(--r);overflow:hidden;background:#efe8dd}
+.kit-foto img{width:100%;height:auto}
+.kit-intro h1{font-size:clamp(30px,4.6vw,44px);line-height:1.14}
+.lema{
+  margin:16px 0 0;font-family:var(--serif);font-style:italic;
+  font-size:21px;line-height:1.4;color:var(--rojo);
+}
+.kit-intro .entrada{margin:18px 0 0;font-size:18px}
+
+.cuerpo{max-width:660px;margin:0 auto;padding:54px 0 0}
+.cuerpo p{margin:0 0 20px;font-size:18px;line-height:1.7}
+
+.contenido{max-width:760px;margin:0 auto;padding:54px 0 0}
+.contenido h2{font-size:28px;margin-bottom:8px;text-align:center}
+.entradilla{text-align:center;margin:0 0 26px;color:var(--tenue)}
+.lista{
+  margin:26px 0 0;padding:0;list-style:none;
+  columns:2;column-gap:40px;
+}
+.lista li{
+  break-inside:avoid;padding:9px 0 9px 24px;position:relative;
+  border-bottom:1px solid var(--linea);font-size:16px;
+}
+.lista li::before{
+  content:"";position:absolute;left:4px;top:18px;
+  width:6px;height:6px;border-radius:50%;background:var(--oro);
+}
+.lista.chica{columns:1;margin-top:14px}
+.lista.chica li{border:0;padding:3px 0 3px 20px;font-size:15px}
+.lista.chica li::before{top:12px;width:4px;height:4px}
+
+/* ---------- modulos ---------- */
+.modulos{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:30px}
+.modulo{
+  background:var(--papel);border:1px solid var(--linea);
+  border-radius:var(--r);padding:22px 22px 20px;
+}
+.modulo h3{font-size:19px;margin-bottom:8px}
+.modulo p{margin:0;font-size:15px;line-height:1.55;color:var(--texto)}
+.modulo .precio-chico{
+  margin:16px 0 0;font-family:var(--serif);
+  font-size:22px;line-height:1.2;color:var(--rojo);
+}
+
+/* ---------- precios ---------- */
+.precios{
+  max-width:760px;margin:0 auto;padding:62px 0 0;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:22px;
+}
+.tarjeta{
+  background:var(--papel);border:1px solid var(--linea);
+  border-radius:var(--r);padding:30px 26px;text-align:center;
+  display:flex;flex-direction:column;
+}
+.tarjeta.digital{background:transparent;border-style:dashed}
+.tarjeta .monto{
+  margin:0;font-family:var(--serif);font-size:44px;line-height:1;
+  color:var(--rojo);flex:none;
+}
+.tarjeta h3{font-size:19px;margin:10px 0 12px}
+.tarjeta p{margin:0;font-size:15px;line-height:1.55;color:var(--tenue);flex:1}
+.boton{
+  display:block;margin-top:22px;padding:15px 20px;min-height:50px;
+  background:var(--rojo);color:#fff;border-radius:2px;
+  font:600 14px/1.4 var(--sans);letter-spacing:.06em;
+}
+.boton:hover{background:var(--rojo-hondo);color:#fff}
+.boton.linea{background:transparent;color:var(--rojo);box-shadow:inset 0 0 0 1px var(--rojo)}
+.boton.linea:hover{background:var(--rojo);color:#fff}
+
+.volver{text-align:center;padding:58px 0 0;font-size:15px}
+
+/* ---------- pie ---------- */
+.pie{margin-top:86px;background:var(--tinta);color:#D8CFC4;padding:56px 24px}
+.caja{max-width:var(--ancho);margin:0 auto;text-align:center}
+.pie .rotulo{color:var(--oro);margin-bottom:16px}
+.dato{margin:0 0 6px;font-family:var(--serif);font-size:21px}
+.dato a{color:#F3EDE4}
+.dato a:hover{color:var(--oro)}
+.firma{
+  margin:30px 0 0;font:500 12px/1 var(--sans);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--tenue);
+}
+
+/* ---------- movil ---------- */
+@media(max-width:900px){
+  .rejilla{grid-template-columns:repeat(2,1fr);gap:28px 22px}
+  .kit-entrada{grid-template-columns:1fr;gap:30px}
+  .modulos{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  body{font-size:17px}
+  .cabeza{padding:26px 20px 16px}
+  .marca img{width:216px}
+  .menu{gap:4px 22px;font-size:12px}
+  .portada{padding:44px 20px 0}
+  .rejilla{grid-template-columns:1fr;gap:24px;padding:38px 20px 0}
+  .carta figure img{height:210px}
+  .pasos{padding:58px 20px 0}
+  .kit{padding:36px 20px 0}
+  .lista{columns:1}
+  .precios{grid-template-columns:1fr;padding:46px 0 0}
+  .tarjeta .monto{font-size:40px}
+  .pie{margin-top:64px;padding:46px 20px}
+}

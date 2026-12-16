@@ -1,0 +1,32 @@
+# Apologetica Creativa. Sitio estatico en GitHub Pages.
+#
+# Cada kit es un archivo en _kits/. Agregar un kit es agregar un archivo:
+# el sitio lo pone solo en la portada y le arma su propia pagina.
+# Como hacerlo esta escrito en LEEME.md.
+
+title: Apologética Creativa
+description: Kits de la Fe Católica
+url: https://apologeticacreativa.com
+lang: es
+
+whatsapp: "50230179048"
+telefono: "(+502) 3017 9048"
+correo: arriaza.patricia@gmail.com
+
+collections:
+  kits:
+    output: true
+    permalink: /:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: kits
+    values:
+      layout: kit
+
+exclude:
+  - LEEME.md
+  - Gemfile
+  - Gemfile.lock
+  - README.md

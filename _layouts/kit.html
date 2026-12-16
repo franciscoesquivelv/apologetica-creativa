@@ -1,0 +1,75 @@
+---
+layout: base
+---
+{% assign msg = "Hola Patricia, me interesa el " | append: page.titulo | append: "." %}
+
+<article class="kit">
+
+  <div class="kit-entrada">
+    <figure class="kit-foto">
+      <img src="{{ page.foto }}" alt="{{ page.alt | default: page.titulo }}" loading="eager">
+    </figure>
+    <div class="kit-intro">
+      {% if page.estado == "pronto" %}<p class="aviso">Pronto estará listo</p>{% endif %}
+      <h1>{{ page.titulo }}</h1>
+      {% if page.lema %}<p class="lema">{{ page.lema }}</p>{% endif %}
+      <p class="entrada">{{ page.resumen }}</p>
+    </div>
+  </div>
+
+  <div class="cuerpo">
+    {{ content }}
+  </div>
+
+  {% if page.contenido %}
+  <section class="contenido">
+    <h2>Contenido del kit</h2>
+    <ul class="lista">
+      {% for cosa in page.contenido %}<li>{{ cosa }}</li>{% endfor %}
+    </ul>
+    <p class="nota">Los elementos pueden variar de acuerdo a existencias.</p>
+  </section>
+  {% endif %}
+
+  {% if page.modulos %}
+  <section class="contenido">
+    <h2>Arma tu kit</h2>
+    <p class="entradilla">Escoge las actividades que quieras.</p>
+    <div class="modulos">
+      {% for m in page.modulos %}
+      <div class="modulo">
+        <h3>{{ m.titulo }}</h3>
+        {% if m.texto %}<p>{{ m.texto }}</p>{% endif %}
+        <ul class="lista chica">
+          {% for cosa in m.incluye %}<li>{{ cosa }}</li>{% endfor %}
+        </ul>
+        <p class="precio-chico">${{ m.precio }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="nota">Los elementos pueden variar de acuerdo a existencias.</p>
+  </section>
+  {% endif %}
+
+  <section class="precios">
+    {% if page.precio %}
+    <div class="tarjeta">
+      <p class="monto">${{ page.precio }}</p>
+      <h3>{{ page.nombre_fisico | default: page.titulo }}</h3>
+      <p>Entrega inmediata en Ciudad de Guatemala. Para el exterior bajo pedido, más cargos de envío.</p>
+      <a class="boton" href="https://wa.me/{{ site.whatsapp }}?text={{ msg | url_encode }}" rel="noopener" target="_blank">Solicitar por WhatsApp</a>
+    </div>
+    {% endif %}
+    {% if page.precio_digital %}
+    <div class="tarjeta digital">
+      <p class="monto">${{ page.precio_digital }}</p>
+      <h3>Versión digital</h3>
+      <p>Te compartimos el contenido de la caja con los archivos y los enlaces a los sitios externos.</p>
+      <a class="boton linea" href="https://wa.me/{{ site.whatsapp }}?text={{ msg | append: ' Lo quiero en versión digital.' | url_encode }}" rel="noopener" target="_blank">Solicitar por WhatsApp</a>
+    </div>
+    {% endif %}
+  </section>
+
+  <p class="volver"><a href="/">Ver todos los kits</a></p>
+
+</article>

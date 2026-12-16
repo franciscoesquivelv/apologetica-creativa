@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.titulo %}{{ page.titulo }} | {{ site.title }}{% else %}{{ site.title }} | {{ site.description }}{% endif %}</title>
+<meta name="description" content="{{ page.resumen | default: site.description | strip_html | truncate: 160 }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{% if page.titulo %}{{ page.titulo }}{% else %}{{ site.title }}{% endif %}">
+<meta property="og:description" content="{{ page.resumen | default: site.description | strip_html | truncate: 160 }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ page.foto | default: '/img/kits/maria.jpg' | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/logo.png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="cabeza">
+  <a class="marca" href="/">
+    <img src="/img/logo.png" alt="Apologética Creativa. Kits de la Fe Católica." width="570" height="201">
+  </a>
+  <nav class="menu">
+    <a href="/">Los kits</a>
+    <a href="/#como-funciona">Cómo funciona</a>
+    <a href="/#contacto">Contacto</a>
+  </nav>
+</header>
+
+{{ content }}
+
+<footer class="pie" id="contacto">
+  <div class="caja">
+    <p class="rotulo">Solicita información</p>
+    <p class="dato"><a href="https://wa.me/{{ site.whatsapp }}" rel="noopener" target="_blank">{{ site.telefono }}</a></p>
+    <p class="dato"><a href="mailto:{{ site.correo }}">{{ site.correo }}</a></p>
+    <p class="firma">Apologética Creativa</p>
+  </div>
+</footer>
+
+</body>
+</html>
