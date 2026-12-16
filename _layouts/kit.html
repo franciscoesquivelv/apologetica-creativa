@@ -7,7 +7,7 @@ layout: base
 
   <div class="kit-entrada">
     <figure class="kit-foto">
-      <img src="{{ page.foto }}" alt="{{ page.alt | default: page.titulo }}" loading="eager">
+      <img src="{{ page.foto | relative_url }}" alt="{{ page.alt | default: page.titulo }}" loading="eager">
     </figure>
     <div class="kit-intro">
       {% if page.estado == "pronto" %}<p class="aviso">Pronto estará listo</p>{% endif %}
@@ -70,6 +70,6 @@ layout: base
     {% endif %}
   </section>
 
-  <p class="volver"><a href="/">Ver todos los kits</a></p>
+  <p class="volver"><a href="{{ "/" | relative_url }}">Ver todos los kits</a></p>
 
 </article>

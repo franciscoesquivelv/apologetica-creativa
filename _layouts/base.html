@@ -13,19 +13,19 @@
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:image" content="{{ page.foto | default: '/img/kits/maria.jpg' | absolute_url }}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/img/logo.png">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="{{ "/img/logo.png" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/site.css" | relative_url }}">
 </head>
 <body>
 
 <header class="cabeza">
-  <a class="marca" href="/">
-    <img src="/img/logo.png" alt="Apologética Creativa. Kits de la Fe Católica." width="570" height="201">
+  <a class="marca" href="{{ "/" | relative_url }}">
+    <img src="{{ "/img/logo.png" | relative_url }}" alt="Apologética Creativa. Kits de la Fe Católica." width="570" height="201">
   </a>
   <nav class="menu">
-    <a href="/">Los kits</a>
-    <a href="/#como-funciona">Cómo funciona</a>
-    <a href="/#contacto">Contacto</a>
+    <a href="{{ "/" | relative_url }}">Los kits</a>
+    <a href="{{ "/#como-funciona" | relative_url }}">Cómo funciona</a>
+    <a href="{{ "/#contacto" | relative_url }}">Contacto</a>
   </nav>
 </header>
 

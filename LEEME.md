@@ -108,6 +108,10 @@ Para pasarlo al dominio propio son dos cosas, en este orden:
 Después, en Settings, Pages, encender **Enforce HTTPS**. El certificado
 tarda unos minutos en salir.
 
+Al terminar hay que abrir el sitio en el dominio y comprobar que el logo y
+los colores salgan. Si salieran sin formato, es que GitHub dejó puesta la
+subcarpeta: se arregla agregando una línea `baseurl: ""` en `_config.yml`.
+
 ## Si algo sale mal
 
 GitHub avisa por correo cuando no logra armar el sitio, y mientras tanto deja

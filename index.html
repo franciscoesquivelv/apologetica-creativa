@@ -11,8 +11,8 @@ layout: base
 <section class="rejilla">
   {% assign kits = site.kits | sort: "orden" %}
   {% for kit in kits %}
-  <a class="carta{% if kit.estado == 'pronto' %} en-camino{% endif %}" href="{{ kit.url }}">
-    <figure><img src="{{ kit.foto }}" alt="{{ kit.alt | default: kit.titulo }}" loading="lazy">{% if kit.estado == "pronto" %}<span class="aviso">Pronto</span>{% endif %}</figure>
+  <a class="carta{% if kit.estado == 'pronto' %} en-camino{% endif %}" href="{{ kit.url | relative_url }}">
+    <figure><img src="{{ kit.foto | relative_url }}" alt="{{ kit.alt | default: kit.titulo }}" loading="lazy">{% if kit.estado == "pronto" %}<span class="aviso">Pronto</span>{% endif %}</figure>
     <div class="carta-texto">
       <h2>{{ kit.titulo }}</h2>
       <p>{{ kit.resumen }}</p>
