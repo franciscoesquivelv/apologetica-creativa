@@ -13,6 +13,9 @@ whatsapp: "50230179048"
 telefono: "(+502) 3017 9048"
 correo: arriaza.patricia@gmail.com
 
+plugins:
+  - jekyll-sitemap
+
 collections:
   kits:
     output: true
@@ -27,6 +30,7 @@ defaults:
 
 exclude:
   - LEEME.md
+  - CNAME.cuando-toque
   - Gemfile
   - Gemfile.lock
   - README.md

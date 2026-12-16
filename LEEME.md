@@ -90,7 +90,23 @@ incluidos los botones de WhatsApp.
 | `img` | El logo. |
 | `_layouts` | El molde de las páginas. No hace falta tocarlo. |
 | `assets` | Los colores y la tipografía. No hace falta tocarlo. |
-| `CNAME` | El dominio. No se toca. Si se borra, el sitio se cae del dominio. |
+| `CNAME.cuando-toque` | El dominio. Todavía no está encendido. Ver abajo. |
+
+## Cuando el dominio esté listo
+
+Mientras apologeticacreativa.com siga apuntando a Wix, el sitio vive aquí:
+https://franciscoesquivelv.github.io/apologetica-creativa/
+
+Para pasarlo al dominio propio son dos cosas, en este orden:
+
+1. Donde se administre el DNS del dominio, apuntarlo a GitHub. Son cuatro
+   registros A, a `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y
+   `185.199.111.153`, y un CNAME de `www` a `franciscoesquivelv.github.io`.
+2. En este repositorio, cambiarle el nombre al archivo `CNAME.cuando-toque`
+   y dejarlo solo como `CNAME`. Eso le dice a GitHub cuál es el dominio.
+
+Después, en Settings, Pages, encender **Enforce HTTPS**. El certificado
+tarda unos minutos en salir.
 
 ## Si algo sale mal
 
