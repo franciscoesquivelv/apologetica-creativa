@@ -30,7 +30,6 @@ defaults:
 
 exclude:
   - LEEME.md
-  - CNAME.cuando-toque
   - Gemfile
   - Gemfile.lock
   - README.md
